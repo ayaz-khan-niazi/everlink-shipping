@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EverLink Shipping &amp; Logistics — Connected Everywhere</title>
+<meta name="description" content="EverLink Shipping & Logistics, Karachi. Freight forwarding, air and sea cargo, customs clearance, door-to-door delivery and warehousing — worldwide, 24/7.">
+<meta name="theme-color" content="#0a0516">
+<meta property="og:title" content="EverLink Shipping & Logistics">
+<meta property="og:description" content="Your trusted global shipping partner. Freight forwarding, air & sea cargo, customs clearance — from Karachi to the world.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- Logo mark, traced from the brand logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="esl" viewBox="40 40 1790 497">
+    <polygon points="552,45 795,45 795,98 610,98 610,245 552,245"/>
+    <polygon points="838,45 1082,45 1082,148 1022,148 1022,98 895,98 895,245 838,245"/>
+    <polygon points="1122,45 1192,45 1192,245 1122,245"/>
+    <polygon points="45,118 500,118 500,193 95,193"/>
+    <polygon points="1370,118 1825,118 1780,193 1370,193"/>
+    <polygon points="130,265 733,265 715,340 178,340"/>
+    <polygon points="772,265 1768,265 1715,340 755,340"/>
+    <polygon points="197,408 495,408 495,485 240,485"/>
+    <polygon points="1408,408 1705,408 1668,485 1408,485"/>
+    <polygon points="552,360 610,360 610,478 795,478 795,532 552,532"/>
+    <polygon points="838,425 895,425 895,478 1022,478 1022,360 1082,360 1082,532 838,532"/>
+    <polygon points="1122,360 1180,360 1180,478 1380,478 1380,532 1122,532"/>
+  </symbol>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <svg class="loader__logo"><use href="#esl"/></svg>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__row"><span>EverLink Shipping &amp; Logistics</span><span id="loaderPct">0%</span></div>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#hero" aria-label="EverLink Shipping & Logistics — home">
+    <svg><use href="#esl"/></svg>
+    <span>EverLink<small>Shipping &amp; Logistics</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#network">Network</a>
+    <a href="#process">How it works</a>
+  </nav>
+  <a class="btn btn--sm" href="#contact">Get a quote</a>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="pin pin--hero">
+  <div class="pin__stick hero">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal>Karachi, Pakistan · Open 24/7</p>
+      <h1 class="display">
+        <span class="line"><span>Connected</span></span>
+        <span class="line"><span><em>everywhere.</em></span></span>
+      </h1>
+      <p class="lede" data-reveal style="--d:.25s">Across borders and across oceans — freight forwarding, air &amp; sea cargo and customs clearance, moved with precision, speed and trust.</p>
+      <div class="cta-row" data-reveal style="--d:.35s">
+        <a class="btn" href="#contact">Get a quote <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#services">What we move</a>
+      </div>
+    </div>
+    <div class="hero__meta" data-reveal style="--d:.5s">
+      <div><b>24.86° N</b><span>67.01° E</span></div>
+      <div class="scroll-cue"><i></i><span>Scroll to set sail</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="pin pin--about">
+  <div class="pin__stick about">
+    <div class="about__copy">
+      <p class="eyebrow" data-reveal>01 — Who we are</p>
+      <h2 class="h2">
+        <span class="line"><span>Your trusted</span></span>
+        <span class="line"><span>global shipping</span></span>
+        <span class="line"><span><em>partner.</em></span></span>
+      </h2>
+      <p class="body" data-reveal style="--d:.2s">EverLink Shipping &amp; Logistics is a Karachi-based cargo and freight company. We keep your cargo moving seamlessly worldwide — one team coordinating carriers, customs and delivery, so you deal with a single trusted partner.</p>
+      <ul class="facts" data-reveal style="--d:.3s">
+        <li><b><span data-count="24">24</span>/7</b><span>Always open, any time &amp; anywhere</span></li>
+        <li><b><span data-count="7">7</span></b><span>Logistics services under one roof</span></li>
+        <li><b>KHI</b><span>Based at Pakistan's gateway port</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="pin pin--services">
+  <div class="pin__stick services">
+    <div class="services__head">
+      <p class="eyebrow" data-reveal>02 — Services</p>
+      <h2 class="h2">
+        <span class="line"><span>What we <em>move.</em></span></span>
+      </h2>
+    </div>
+    <div class="track" id="track">
+      <article class="card">
+        <span class="card__n">01</span>
+        <svg viewBox="0 0 48 48"><path d="M6 30h36l-4 8H10z"/><path d="M12 30V20h10v10M22 30V14h12v16"/><path d="M4 42c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2"/></svg>
+        <h3>Freight Forwarding</h3>
+        <p>End-to-end coordination of your shipment — carriers, routing, documentation and schedules handled by one team.</p>
+      </article>
+      <article class="card">
+        <span class="card__n">02</span>
+        <svg viewBox="0 0 48 48"><path d="M4 34c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2"/><path d="M8 28l-2-8h36l-4 8"/><path d="M14 20v-8h8v8M26 20v-8h8v8"/></svg>
+        <h3>Sea Cargo</h3>
+        <p>Ocean freight for full and shared container loads, with handling at the port and sailings to major trade lanes.</p>
+      </article>
+      <article class="card">
+        <span class="card__n">03</span>
+        <svg viewBox="0 0 48 48"><path d="M4 28l40-12-6 10-14 4-6 10-4 0 2-9-8 2-4 4z"/></svg>
+        <h3>Air Cargo</h3>
+        <p>Fast air freight for urgent and high-value consignments, from airport handling through to delivery.</p>
+      </article>
+      <article class="card">
+        <span class="card__n">04</span>
+        <svg viewBox="0 0 48 48"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path d="M18 28l5 5 9-10"/></svg>
+        <h3>Customs Clearance</h3>
+        <p>Import and export documentation prepared and cleared properly, so your cargo is not left waiting at the border.</p>
+      </article>
+      <article class="card">
+        <span class="card__n">05</span>
+        <svg viewBox="0 0 48 48"><path d="M4 14h24v20H4z"/><path d="M28 20h8l8 8v6H28"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg>
+        <h3>Door-to-Door</h3>
+        <p>Door-to-door and port-to-door delivery — collected from the shipper and handed over at the final address.</p>
+      </article>
+      <article class="card">
+        <span class="card__n">06</span>
+        <svg viewBox="0 0 48 48"><path d="M4 20l20-12 20 12v22H4z"/><path d="M14 42V26h20v16M14 32h20M24 26v16"/></svg>
+        <h3>Warehousing</h3>
+        <p>Storage and cargo management between legs of the journey, with your goods handled and accounted for.</p>
+      </article>
+      <article class="card">
+        <span class="card__n">07</span>
+        <svg viewBox="0 0 48 48"><path d="M24 4l8 4v9l-8 4-8-4V8z"/><path d="M10 26l8 4v9l-8 4-8-4v-9zM38 26l8 4v9l-8 4-8-4v-9z" transform="translate(0 -1)"/></svg>
+        <h3>Supply Chain Support</h3>
+        <p>Global shipping coordination and planning support that keeps every link of your supply chain in step.</p>
+      </article>
+      <article class="card card--cta">
+        <h3>Ready to ship smarter?</h3>
+        <p>Tell us what you are moving and where. We will come back with a route and a rate.</p>
+        <a class="btn" href="#contact">Request a quote <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <div class="services__foot"><span>Keep scrolling</span><i id="trackBar"><b></b></i></div>
+  </div>
+</section>
+
+<!-- ============ NETWORK ============ -->
+<section id="network" class="pin pin--network">
+  <div class="pin__stick network">
+    <div class="network__copy">
+      <p class="eyebrow" data-reveal>03 — Global network</p>
+      <h2 class="h2">
+        <span class="line"><span>From Karachi</span></span>
+        <span class="line"><span>to every major</span></span>
+        <span class="line"><span><em>trade lane.</em></span></span>
+      </h2>
+      <p class="body" data-reveal style="--d:.2s">Your global link to smarter logistics. By sea or by air, we connect Pakistan's shippers and importers with the world's ports and markets.</p>
+      <ul class="chips" data-reveal style="--d:.3s">
+        <li>Middle East</li><li>Europe</li><li>Far East</li><li>Africa</li><li>Americas</li><li>Oceania</li>
+      </ul>
+    </div>
+    <div class="pinlabel" id="khiLabel"><i></i><span>Karachi <small>Home port</small></span></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__row">
+    <span>Sea</span><i>✦</i><span>Air</span><i>✦</i><span>Road</span><i>✦</i><span>Customs</span><i>✦</i><span>Warehousing</span><i>✦</i>
+    <span>Sea</span><i>✦</i><span>Air</span><i>✦</i><span>Road</span><i>✦</i><span>Customs</span><i>✦</i><span>Warehousing</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="solid process">
+  <div class="wrap">
+    <div class="process__head">
+      <p class="eyebrow" data-reveal>04 — How it works</p>
+      <h2 class="h2">
+        <span class="line"><span>Five steps from</span></span>
+        <span class="line"><span>quote to <em>delivered.</em></span></span>
+      </h2>
+    </div>
+    <ol class="steps" id="steps">
+      <i class="steps__line"><b id="stepsFill"></b></i>
+      <li data-reveal><span>01</span><div><h3>Quote</h3><p>Share your cargo details, origin and destination. We reply with a route, transit time and rate.</p></div></li>
+      <li data-reveal><span>02</span><div><h3>Book</h3><p>We reserve space with the carrier and arrange pickup or drop-off of your cargo.</p></div></li>
+      <li data-reveal><span>03</span><div><h3>Clear</h3><p>Our team prepares the paperwork and clears your shipment through customs.</p></div></li>
+      <li data-reveal><span>04</span><div><h3>Move</h3><p>Your cargo sails or flies. We coordinate each leg and keep you informed along the way.</p></div></li>
+      <li data-reveal><span>05</span><div><h3>Deliver</h3><p>Released at destination and delivered to the port or straight to the door.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="solid contact">
+  <div class="wrap contact__grid">
+    <div>
+      <p class="eyebrow" data-reveal>05 — Contact</p>
+      <h2 class="display display--sm">
+        <span class="line"><span>Let's move</span></span>
+        <span class="line"><span>your <em>cargo.</em></span></span>
+      </h2>
+      <ul class="details" data-reveal style="--d:.2s">
+        <li><span>Mobile</span><a href="tel:+923177708697">0317 7708697</a></li>
+        <li><span>Office</span><a href="tel:+922133546663">021-33546663</a></li>
+        <li><span>Email</span><a href="mailto:hassan@everlinkshipping.com">hassan@everlinkshipping.com</a></li>
+        <li><span>Visit</span><a href="https://www.google.com/maps/search/?api=1&query=15-C+Rahat+Commercial+Lane+3+Phase+6+DHA+Karachi" target="_blank" rel="noopener">15-C Rahat Commercial, Lane 3,<br>Phase 6 DHA, Karachi, Pakistan</a></li>
+        <li><span>Hours</span><b>Open 24 hours, 7 days</b></li>
+      </ul>
+    </div>
+    <form class="form" id="quoteForm" data-reveal style="--d:.15s">
+      <h3>Request a quote</h3>
+      <div class="form__row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Company<input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="form__row">
+        <label>Phone or email<input name="contact" required></label>
+        <label>Mode
+          <select name="mode"><option>Sea cargo</option><option>Air cargo</option><option>Door-to-door</option><option>Customs clearance</option><option>Warehousing</option><option>Not sure yet</option></select>
+        </label>
+      </div>
+      <div class="form__row">
+        <label>From<input name="from" placeholder="City / port" required></label>
+        <label>To<input name="to" placeholder="City / port" required></label>
+      </div>
+      <label>Cargo details<textarea name="cargo" rows="3" placeholder="What are you shipping? Weight, volume, timing…"></textarea></label>
+      <button class="btn" type="submit">Send request <span aria-hidden="true">→</span></button>
+      <p class="form__note">Opens your email app with the request ready to send.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <svg><use href="#esl"/></svg>
+      <p>EverLink Shipping &amp; Logistics<br><span>Connected everywhere.</span></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#network">Network</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="footer__legal">© <span id="year">2026</span> EverLink Shipping &amp; Logistics. Karachi, Pakistan.</p>
+  </div>
+  <div class="footer__word" aria-hidden="true">EVERLINK</div>
+</footer>
+
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
