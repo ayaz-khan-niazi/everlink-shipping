@@ -308,7 +308,8 @@ function buildWord() {
   x.font = '800 600px Manrope, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   const g = x.createLinearGradient(0, 120, 0, 700); g.addColorStop(0, 'rgba(255,246,250,.95)'); g.addColorStop(0.75, 'rgba(255,220,235,.5)'); g.addColorStop(1, 'rgba(255,220,235,.12)');
   x.fillStyle = g;
-  const wd = x.measureText('EVERLINK').width; x.save(); x.translate(2048, 0); x.scale(3940 / wd, 1); x.lineJoin = 'miter'; x.lineWidth = 26; x.strokeStyle = g; x.strokeText('EVERLINK', 0, 650); x.fillText('EVERLINK', 0, 650); x.restore();
+  const wd = x.measureText('EVERLINK').width; x.save(); x.translate(2048, 0); x.scale(3940 / wd, 1); x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineJoin = 'miter'; x.lineWidth = 26; x.strokeText('EVERLINK', 0, 650); x.fillText('EVERLINK', 0, 650); x.restore();
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = g; x.fillRect(0, 0, 4096, 720); x.globalCompositeOperation = 'source-over';
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   word = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, opacity: 0 }));
   word.renderOrder = -4; scene.add(word);
