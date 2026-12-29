@@ -69,10 +69,10 @@ if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isTouch ? 1.5 : 2));
   renderer.setSize(W, H, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.08;
 }
 
-const SUN = new THREE.Vector3(-0.2, 0.07, -1).normalize();
+const SUN = new THREE.Vector3(0.5, 0.05, -0.86).normalize();
 const shared = { uTime: { value: 0 }, uSun: { value: SUN }, uSpace: { value: 0 } };
 
 const SKY_GLSL = /* glsl */`
@@ -83,14 +83,14 @@ vec3 skyColor(vec3 d){
   float saz = dot(normalize(d.xz + 1e-5), normalize(uSun.xz));
   float toward = pow(saz * .5 + .5, 2.5);
   vec3 top = vec3(.030, .014, .075);
-  vec3 mid = mix(vec3(.12, .06, .26), vec3(.33, .14, .47), toward);
-  vec3 hor = mix(vec3(.26, .14, .43), vec3(1.0, .52, .60), toward);
+  vec3 mid = mix(vec3(.085, .045, .20), vec3(.20, .095, .36), toward);
+  vec3 hor = mix(vec3(.17, .095, .33), vec3(.74, .38, .55), toward);
   vec3 c = mix(hor, mid, smoothstep(0., .20, h));
   c = mix(c, top, smoothstep(.10, .72, h));
   float s = max(dot(d, uSun), 0.);
-  c += vec3(1., .52, .42) * pow(s, 10.) * .32;
-  c += vec3(1., .72, .55) * pow(s, 90.) * .55;
-  c += vec3(1., .93, .82) * smoothstep(.9993, .9997, s) * 1.4;
+  c += vec3(1., .55, .50) * pow(s, 8.) * .13;
+  c += vec3(1., .72, .58) * pow(s, 90.) * .30;
+  c += vec3(1., .93, .82) * smoothstep(.9995, .9998, s) * 1.3;
   vec3 space = vec3(.030, .013, .070) + vec3(.11, .045, .22) * pow(max(dot(d, normalize(vec3(.6, .15, -1.))), 0.), 3.);
   return mix(c, space, uSpace);
 }`;
@@ -310,8 +310,8 @@ function buildWord() {
   x.fillStyle = g;
   const wd = x.measureText('EVERLINK').width; x.save(); x.translate(2048, 0); x.scale(Math.min(1, 3980 / wd), 1); x.fillText('EVERLINK', 0, 640); x.restore();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  word = new THREE.Mesh(new THREE.PlaneGeometry(340, 84), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, opacity: 0 }));
-  word.position.set(W / H < 1 ? 66 : -14, 36, -230); word.rotation.y = -0.2; word.renderOrder = -4; scene.add(word);
+  word = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, opacity: 0 }));
+  word.renderOrder = -4; scene.add(word);
 }
 
 /* ------------------------------------------------------------------ globe */
@@ -386,16 +386,29 @@ function buildGlobe(mask) {
 }
 
 /* ------------------------------------------------------------------ scroll choreography */
-const state = { p: new THREE.Vector3(-23, 3.4, 60), t: new THREE.Vector3(-17, 1, -6.5), lift: 0, globe: 0, word: 1 };
+const state = { p: new THREE.Vector3(-29, 3.4, 75), t: new THREE.Vector3(-20, -2.2, -8), lift: 0, globe: 0, word: 1 };
 const goal = { p: new THREE.Vector3(), t: new THREE.Vector3(), lift: 0, globe: 0, word: 1 };
 let keys = [];
+const TAN = Math.tan(20 * D);
+function placeWord() {
+  if (!word || !keys.length) return;
+  const k = keys[0], p = k.p, aspect = W / H, portrait = aspect < 1, d = 300;
+  const f = k.t.clone().sub(p).setY(0).normalize(), r = new THREE.Vector3(-f.z, 0, f.x), halfW = d * TAN * aspect;
+  const a = portrait ? -0.88 : -0.9, b = portrait ? 0.88 : -0.02;
+  const w = (b - a) * halfW, h = w * 0.176 * (portrait ? 1.7 : 1.5);
+  const c = p.clone().addScaledVector(f, d).addScaledVector(r, ((a + b) / 2) * halfW);
+  const bottom = portrait ? p.y + d * Math.tan(Math.atan((21 - p.y) / Math.hypot(p.x, p.z)) + 1.5 * D) : -2.5;
+  word.scale.set(w, h, 1); word.position.set(c.x, bottom + h / 2, c.z); word.rotation.y = Math.atan2(-f.x, -f.z);
+}
 function buildKeys() {
   const portrait = W / H < 1;
   const s = clamp(1.15 / (W / H), 1, 2.3);
   const v = (x, y, z) => new THREE.Vector3(x, y, z);
+  // aim the camera so the ship (at the origin) sits at a given horizontal screen position
+  const aim = (p, ndc, ty) => { const f = v(-p.x, 0, -p.z), d = f.length(); f.normalize(); return v(0, 0, 0).addScaledVector(v(-f.z, 0, f.x), -ndc * d * TAN * (W / H)).setY(ty); };
   const defs = [
-    ['#hero', 0.0, v(-23, 3.4, 60), portrait ? v(0, 10, 0) : v(-17, 1, -6.5), 0, 0, 1],
-    ['#hero', 1.0, v(-38, 8, 42), portrait ? v(0, 7, 2) : v(-12, 2, -3), 0, 0, 0.6],
+    ['#hero', 0.0, v(-29, 3.4, 75), portrait ? v(0, 10, 0) : aim(v(-29, 3.4, 75), 0.5, -2.2), 0, 0, 1],
+    ['#hero', 1.0, v(-40, 8, 46), portrait ? v(0, 7, 2) : aim(v(-40, 8, 46), 0.3, 2), 0, 0, 0.15],
     ['#about', 0.35, v(-58, 11, 10), portrait ? v(0, -6, 0) : v(0, 3, -17), 0, 0, 0],
     ['#about', 1.0, v(-50, 26, -10), portrait ? v(0, -4, 0) : v(0, 3, -14), 0, 0, 0],
     ['#services', 0.0, v(0, 84, -9), v(0, 0, 0), 0.02, 0, 0],
@@ -424,7 +437,7 @@ let lenis = null, scrollY = 0, lastY = 0, renderLimit = 1e9, docH = 1;
 function measure() {
   W = innerWidth; H = innerHeight;
   if (renderer) { renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); }
-  buildKeys();
+  buildKeys(); placeWord();
   renderLimit = networkEl.offsetTop + networkEl.offsetHeight + 40;
   docH = document.documentElement.scrollHeight - H;
   if (globe.userData.dots) globe.userData.dots.material.uniforms.uPx.value = H * (renderer ? renderer.getPixelRatio() : 1) / 20;
@@ -469,6 +482,7 @@ function frame(now) {
   domFrame(scrollY);
   if (!renderer || scrollY > renderLimit) return;
   sample(scrollY);
+  const iu = introStart < 0 ? 0 : clamp((now - introStart) / 3200); introE = params.has('snap') || reduce ? (introStart < 0 ? 0 : 1) : 1 - Math.pow(1 - iu, 3);
   const k = first || params.has('snap') ? 1 : 1 - Math.exp(-dt * 5.5); first = false;
   state.p.lerp(goal.p, k); state.t.lerp(goal.t, k);
   state.lift = lerp(state.lift, goal.lift, k); state.globe = lerp(state.globe, goal.globe, k); state.word = lerp(state.word, goal.word, k);
@@ -486,7 +500,7 @@ function frame(now) {
   liftG.position.set(LIFT_BASE.x, LIFT_BASE.y + L * 31, LIFT_BASE.z);
   liftG.rotation.y = L * 0.55 + Math.sin(tt * 0.7) * 0.03 * L;
   if (liftG.userData.rig) liftG.userData.rig.forEach((c) => (c.visible = state.lift > 0.004));
-  if (word) { word.material.opacity = state.word * 0.9; word.visible = state.word > 0.01; }
+  if (word) { word.material.opacity = state.word * 0.8 * introE; word.visible = state.word > 0.01; }
 
   gU.uG.value = smooth(clamp(state.globe * 1.5 - 0.5));
   globe.visible = gU.uG.value > 0.002;
@@ -498,6 +512,7 @@ function frame(now) {
   }
 
   camera.position.copy(state.p); camera.position.x += mouse.sx * 1.6; camera.position.y += -mouse.sy * 0.9;
+  if (introE < 1) { tmp.copy(state.p).sub(state.t).normalize(); camera.position.addScaledVector(tmp, (1 - introE) * 26); camera.position.y += (1 - introE) * 2.5; }
   camera.lookAt(state.t); skyGroup.position.copy(camera.position);
   renderer.render(scene, camera);
 
@@ -517,7 +532,9 @@ function loadMask() {
     img.onerror = () => res(null); img.src = 'assets/img/landmask.png';
   });
 }
+let introStart = -1, introE = 0;
 function finishLoading() {
+  introStart = performance.now();
   document.body.classList.remove('is-loading');
   $('#loader').classList.add('done');
   if (lenis) lenis.start();
