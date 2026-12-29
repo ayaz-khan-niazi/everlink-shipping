@@ -305,10 +305,10 @@ function buildShip() {
 let word;
 function buildWord() {
   const c = document.createElement('canvas'); c.width = 4096; c.height = 720; const x = c.getContext('2d');
-  x.font = '800 560px Unbounded, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.font = '800 600px Manrope, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   const g = x.createLinearGradient(0, 120, 0, 700); g.addColorStop(0, 'rgba(255,246,250,.95)'); g.addColorStop(0.75, 'rgba(255,220,235,.5)'); g.addColorStop(1, 'rgba(255,220,235,.12)');
   x.fillStyle = g;
-  const wd = x.measureText('EVERLINK').width; x.save(); x.translate(2048, 0); x.scale(Math.min(1, 3980 / wd), 1); x.fillText('EVERLINK', 0, 640); x.restore();
+  const wd = x.measureText('EVERLINK').width; x.save(); x.translate(2048, 0); x.scale(3940 / wd, 1); x.lineJoin = 'miter'; x.lineWidth = 26; x.strokeStyle = g; x.strokeText('EVERLINK', 0, 650); x.fillText('EVERLINK', 0, 650); x.restore();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   word = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, opacity: 0 }));
   word.renderOrder = -4; scene.add(word);
@@ -395,10 +395,10 @@ function placeWord() {
   const k = keys[0], p = k.p, aspect = W / H, portrait = aspect < 1, d = 300;
   const f = k.t.clone().sub(p).setY(0).normalize(), r = new THREE.Vector3(-f.z, 0, f.x), halfW = d * TAN * aspect;
   const a = portrait ? -0.88 : -0.9, b = portrait ? 0.88 : -0.02;
-  const w = (b - a) * halfW, h = w * 0.176 * (portrait ? 1.7 : 1.5);
+  const w = (b - a) * halfW, h = w * 0.176 * (portrait ? 1.5 : 1.4);
   const c = p.clone().addScaledVector(f, d).addScaledVector(r, ((a + b) / 2) * halfW);
   const bottom = portrait ? p.y + d * Math.tan(Math.atan((21 - p.y) / Math.hypot(p.x, p.z)) + 1.5 * D) : -2.5;
-  word.scale.set(w, h, 1); word.position.set(c.x, bottom + h / 2, c.z); word.rotation.y = Math.atan2(-f.x, -f.z);
+  word.scale.set(w, h, 1); word.position.set(c.x, bottom + h / 2, c.z);
 }
 function buildKeys() {
   const portrait = W / H < 1;
@@ -514,6 +514,7 @@ function frame(now) {
   camera.position.copy(state.p); camera.position.x += mouse.sx * 1.6; camera.position.y += -mouse.sy * 0.9;
   if (introE < 1) { tmp.copy(state.p).sub(state.t).normalize(); camera.position.addScaledVector(tmp, (1 - introE) * 26); camera.position.y += (1 - introE) * 2.5; }
   camera.lookAt(state.t); skyGroup.position.copy(camera.position);
+  if (word) word.quaternion.copy(camera.quaternion);
   renderer.render(scene, camera);
 
   if (globe.visible && khiMarker) {
@@ -543,7 +544,7 @@ function finishLoading() {
 }
 (async function boot() {
   if (!reduce && window.Lenis) { lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true }); lenis.stop(); window.__lenis = lenis; }
-  const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load('800 100px Unbounded'), document.fonts.load('500 16px Manrope')]), new Promise((r) => setTimeout(r, 3500))]) : Promise.resolve();
+  const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load('800 100px Unbounded'), document.fonts.load('500 16px Manrope'), document.fonts.load('800 100px Manrope')]), new Promise((r) => setTimeout(r, 3500))]) : Promise.resolve();
   await fonts; loadTarget = 0.45;
   const mask = await loadMask(); loadTarget = 0.7;
   if (renderer) { buildShip(); buildWord(); buildGlobe(mask); }
