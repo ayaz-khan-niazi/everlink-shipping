@@ -217,7 +217,7 @@ function buildShip() {
   deck.position.set(0, DECK + 0.02, -6.5); ship.add(deck);
   // hull lettering
   const lc = document.createElement('canvas'); lc.width = 2048; lc.height = 200; const lx = lc.getContext('2d');
-  lx.fillStyle = '#f3ecff'; lx.font = '800 150px Unbounded, sans-serif'; lx.textBaseline = 'middle'; lx.textAlign = 'center';
+  lx.fillStyle = '#f3ecff'; lx.font = '800 150px Manrope, sans-serif'; lx.textBaseline = 'middle'; lx.textAlign = 'center';
   lx.fillText('EVERLINK', 1024, 108);
   const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
   const lm = new THREE.MeshBasicMaterial({ map: lt, transparent: true, opacity: 0.92, depthWrite: false });
@@ -545,7 +545,7 @@ function finishLoading() {
 }
 (async function boot() {
   if (!reduce && window.Lenis) { lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true }); lenis.stop(); window.__lenis = lenis; }
-  const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load('800 100px Unbounded'), document.fonts.load('500 16px Manrope'), document.fonts.load('800 100px Manrope')]), new Promise((r) => setTimeout(r, 3500))]) : Promise.resolve();
+  const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load('800 expanded 100px Archivo').catch(() => {}), document.fonts.load('500 16px Manrope'), document.fonts.load('800 100px Manrope')]), new Promise((r) => setTimeout(r, 3500))]) : Promise.resolve();
   await fonts; loadTarget = 0.45;
   const mask = await loadMask(); loadTarget = 0.7;
   if (renderer) { buildShip(); buildWord(); buildGlobe(mask); }

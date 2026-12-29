@@ -10,13 +10,13 @@
   --rose:#ff9cc0;
   --line:rgba(205,185,255,.16);
   --glass:rgba(24,13,46,.55);
-  --ff-d:"Unbounded",system-ui,sans-serif;
+  --ff-d:"Archivo",system-ui,sans-serif;
   --ff-b:"Manrope",system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;font-stretch:125%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-family:var(--ff-b);color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
