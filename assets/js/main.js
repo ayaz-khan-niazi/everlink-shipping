@@ -482,7 +482,9 @@ function buildKeys() {
   keys = defs.map(([sel, at, p, t, lift, globe, wd]) => {
     const el = $(sel), top = el.offsetTop, len = Math.max(1, el.offsetHeight - H);
     const scale = sel === '#services' ? Math.min(s, 1.5) : s;
-    return { y: top + at * len, p: t.clone().add(p.clone().sub(t).multiplyScalar(scale)), t, lift, globe, word: wd };
+    // pulling the camera back on narrow screens must never sink it below its designed height (and so under the sea)
+    const cp = t.clone().add(p.clone().sub(t).multiplyScalar(scale)); cp.y = Math.max(cp.y, p.y);
+    return { y: top + at * len, p: cp, t, lift, globe, word: wd };
   }).sort((a, b) => a.y - b.y);
 }
 function sample(y) {
@@ -575,6 +577,7 @@ function frame(now) {
 
   camera.position.copy(state.p); camera.position.x += mouse.sx * 1.6; camera.position.y += -mouse.sy * 0.9;
   if (introE < 1) { tmp.copy(state.p).sub(state.t).normalize(); camera.position.addScaledVector(tmp, (1 - introE) * 26); camera.position.y += (1 - introE) * 2.5; }
+  if (state.globe < 0.5) camera.position.y = Math.max(camera.position.y, 2.4);
   camera.lookAt(state.t); skyGroup.position.copy(camera.position);
   if (word) word.quaternion.copy(camera.quaternion);
   renderer.render(scene, camera);
