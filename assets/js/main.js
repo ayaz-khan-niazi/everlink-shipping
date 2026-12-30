@@ -564,7 +564,7 @@ function frame(now) {
   liftG.position.set(LIFT_BASE.x, LIFT_BASE.y + L * 31, LIFT_BASE.z);
   liftG.rotation.y = L * 0.55 + Math.sin(tt * 0.7) * 0.03 * L;
   if (liftG.userData.rig) liftG.userData.rig.forEach((c) => (c.visible = state.lift > 0.004));
-  if (word) { word.material.opacity = state.word * 0.8 * introE; word.visible = state.word > 0.01; }
+  if (word) { word.material.opacity = state.word * 0.8 * introE; word.visible = state.word > 0.01 && H >= 540; }
 
   gU.uG.value = smooth(clamp(state.globe * 1.5 - 0.5));
   globe.visible = gU.uG.value > 0.002;
